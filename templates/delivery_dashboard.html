@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge - Delivery Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🌿 FoodBridge Delivery</h2>
+    <a href="/">Home</a>
+</nav>
+
+<section class="about">
+    <h2>My Assigned Deliveries</h2>
+    <p>View the food donations assigned to you.</p>
+
+    {% if deliveries %}
+        {% for item in deliveries %}
+        <div class="feature-card">
+            <h3>Donation #{{ item[0] }}</h3>
+            <p><strong>Restaurant:</strong> {{ item[1] }}</p>
+            <p><strong>Food:</strong> {{ item[2] }}</p>
+            <p><strong>Quantity:</strong> {{ item[3] }}</p>
+            <p><strong>Pickup Location:</strong> {{ item[4] }}</p>
+            <p><strong>Restaurant Phone:</strong> {{ item[5] }}</p>
+            <p><strong>Status:</strong> {{ item[6] }}</p>
+            {% if item[6] == 'Delivered' %}
+    <p style="color: green; font-weight: bold;">
+        🎉 Food successfully delivered!
+    </p>
+{% endif %}
+
+<form action="/update-delivery-status" method="POST">
+    <input type="hidden" name="donation_id" value="{{ item[0] }}">
+
+    <select name="status">
+        <option value="Assigned" {% if item[6] == 'Assigned' %}selected{% endif %}>Assigned</option>
+        <option value="Picked Up" {% if item[6] == 'Picked Up' %}selected{% endif %}>Picked Up</option>
+        <option value="Delivered" {% if item[6] == 'Delivered' %}selected{% endif %}>Delivered</option>
+    </select>
+
+    <button type="submit">Update Status</button>
+</form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No deliveries assigned yet.</p>
+    {% endif %}
+</section>
+
+<footer>
+    <p>© 2026 FoodBridge 🌿</p>
+</footer>
+
+</body>
+</html>

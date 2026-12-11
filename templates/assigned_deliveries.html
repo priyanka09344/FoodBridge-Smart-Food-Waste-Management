@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge - Assigned Deliveries</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🌿 FoodBridge Admin</h2>
+    <div>
+        <a href="/admin">Admin Dashboard</a>
+        <a href="/assignments">Assign Delivery</a>
+        <a href="/delivery-people">Delivery People</a>
+    </div>
+</nav>
+
+<section class="about">
+    <h2>Assigned Deliveries</h2>
+    <p>Monitor food donations and their delivery status.</p>
+
+    {% if assignments %}
+    <table>
+        <tr>
+            <th>Donation ID</th>
+            <th>Restaurant</th>
+            <th>Food</th>
+            <th>Quantity</th>
+            <th>Pickup Location</th>
+            <th>Delivery Person</th>
+            <th>Phone</th>
+            <th>Status</th>
+        </tr>
+
+        {% for item in assignments %}
+        <tr>
+            <td>{{ item[0] }}</td>
+            <td>{{ item[1] }}</td>
+            <td>{{ item[2] }}</td>
+            <td>{{ item[3] }}</td>
+            <td>{{ item[4] }}</td>
+            <td>{{ item[5] }}</td>
+            <td>{{ item[6] }}</td>
+            
+<td>
+    <form action="/update-delivery-status" method="POST">
+        <input type="hidden" name="donation_id" value="{{ item[0] }}">
+
+        <select name="status">
+            <option value="Assigned" {% if item[7] == 'Assigned' %}selected{% endif %}>Assigned</option>
+            <option value="Picked Up" {% if item[7] == 'Picked Up' %}selected{% endif %}>Picked Up</option>
+            <option value="Delivered" {% if item[7] == 'Delivered' %}selected{% endif %}>Delivered</option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+</td>
+
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <p>No assigned deliveries available.</p>
+    {% endif %}
+</section>
+
+<footer>
+    <p>© 2026 FoodBridge 🌿</p>
+</footer>
+
+</body>
+</html>

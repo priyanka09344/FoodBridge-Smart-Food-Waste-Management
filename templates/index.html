@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge - Share Food, Spread Happiness</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🌿 FoodBridge</h2>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#how">How It Works</a>
+        <a href="#food-form">Donate Food</a>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/login" class="login-btn">Admin Login</a>
+<a href="/delivery-login" class="login-btn">Delivery Login</a>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div>
+        <h1>Share Food. <span>Spread Happiness.</span></h1>
+        <p>Every meal shared brings hope to someone in need.</p>
+        <a href="#food-form" class="primary-btn">Donate Food Now</a>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About FoodBridge</h2>
+    <p>FoodBridge connects people who have surplus food with those who need it. Together, we can reduce food waste and fight hunger.</p>
+</section>
+
+<section class="features" id="how">
+    <h2>How It Works</h2>
+    <div class="feature-container">
+        <div class="feature-card">
+            <h3>🍱 1. Donate Food</h3>
+            <p>Share details about your extra food.</p>
+        </div>
+        <div class="feature-card">
+            <h3>🤝 2. Connect</h3>
+            <p>Make food available to people in need.</p>
+        </div>
+        <div class="feature-card">
+            <h3>❤️ 3. Spread Happiness</h3>
+            <p>Help reduce food waste and hunger.</p>
+        </div>
+    </div>
+</section>
+
+<section class="donation-form" id="food-form">
+    <h2>Be a Food Hero!</h2>
+    <p>Fill in the details to donate food.</p>
+
+    <form action="/submit-donation" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="text" name="food" placeholder="Food Name" required>
+        <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+        <input type="text" name="location" placeholder="Your Location" required>
+        <input type="tel" name="phone" placeholder="Phone Number" required>
+        <button type="submit">Submit Donation</button>
+    </form>
+
+    <a href="/dashboard">Dashboard</a>
+</section>
+
+<footer>
+    <p>© 2026 FoodBridge | Share Food, Spread Happiness 🌿</p>
+</footer>
+
+</body>
+</html>

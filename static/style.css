@@ -1,0 +1,392 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8fbf7;
+    color: #263b2b;
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: white;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.logo {
+    color: #23834b;
+    font-size: 26px;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #344b39;
+    font-weight: bold;
+}
+
+.nav-btn, .primary-btn {
+    background: #23834b;
+    color: white !important;
+    padding: 13px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.nav-btn:hover, .primary-btn:hover {
+    background: #176438;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 520px;
+    padding: 80px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg, #e8f5e9, #f8fbf7);
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.tagline {
+    color: #23834b;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: #203c29;
+}
+
+.hero h1 span {
+    color: #23834b;
+}
+
+.description {
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+    color: #617064;
+}
+
+.secondary-btn {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 13px 24px;
+    border: 2px solid #23834b;
+    color: #23834b;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.hero-image {
+    background: white;
+    padding: 65px 45px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    min-width: 280px;
+}
+
+.food-icon {
+    font-size: 100px;
+    margin-bottom: 20px;
+}
+
+.hero-image h3 {
+    color: #23834b;
+    margin-bottom: 10px;
+}
+
+/* About Section */
+.about {
+    text-align: center;
+    padding: 75px 12%;
+}
+
+.about h2, .features h2 {
+    font-size: 34px;
+    color: #23834b;
+    margin-bottom: 22px;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    line-height: 1.8;
+    color: #617064;
+    font-size: 17px;
+}
+
+/* Features */
+.features {
+    padding: 70px 8%;
+    background: #edf6ed;
+    text-align: center;
+}
+
+.feature-container {
+    display: flex;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.feature-card {
+    flex: 1;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+}
+
+.feature-card div {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    color: #23834b;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    line-height: 1.7;
+    color: #617064;
+}
+
+/* Donation Section */
+.donate {
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.donate h2 {
+    font-size: 35px;
+    color: #23834b;
+    margin-bottom: 15px;
+}
+
+.donate p {
+    margin-bottom: 25px;
+    color: #617064;
+}
+
+/* Footer */
+footer {
+    background: #193b27;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .feature-container {
+        flex-direction: column;
+    }
+}
+
+.donation-form {
+    padding: 60px 20px;
+    text-align: center;
+    background: #f5f8f6;
+    position: relative;
+    z-index: 1;
+}
+
+.donation-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.donation-form input {
+    padding: 12px;
+    width: 100%;
+}
+
+.donation-form button {
+    padding: 12px;
+    background: #176b4a;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+footer {
+    position: relative;
+    width: 100%;
+    padding: 30px;
+    text-align: center;
+}
+/* Assigned Deliveries Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px auto;
+    text-align: center;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap;
+}
+
+th {
+    background-color: #1b4d35;
+    color: white;
+}
+
+td {
+    color: #333;
+}
+
+
+/* FoodBridge Admin Management Cards */
+.feature-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.feature-container .feature-card {
+    width: 190px;
+    padding: 25px 15px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: #194b32;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.feature-container .feature-card:hover {
+    transform: translateY(-7px);
+    background: #eaf5ed;
+}
+
+.feature-container .feature-card h3 {
+    color: #237b4b;
+    margin-bottom: 15px;
+}
+
+.feature-container .feature-card p {
+    color: #555;
+}
+/* Admin Dashboard Statistics Cards */
+.feature-container {
+    gap: 30px;
+    margin: 45px auto;
+}
+
+.feature-container .feature-card {
+    min-width: 220px;
+    padding: 35px 20px;
+    border-radius: 18px;
+    background: #ffffff;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.10);
+    transition: all 0.3s ease;
+}
+
+.feature-container .feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.feature-container .feature-card h1 {
+    font-size: 32px;
+    color: #194b32;
+    margin-top: 15px;
+}
+/* Homepage Navigation Improvements */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 18px 8%;
+}
+
+.navbar div {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.navbar a:hover {
+    color: #26945c;
+}
+/* Login Navigation Buttons */
+.login-btn {
+    background-color: #218653;
+    color: white !important;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.login-btn:hover {
+    background-color: #145c38;
+    transform: translateY(-2px);
+}

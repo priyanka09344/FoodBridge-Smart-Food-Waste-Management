@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Successful | FoodBridge</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f0f7f3;
+            text-align: center;
+            color: #263b32;
+        }
+
+        .success-card {
+            background: white;
+            width: 80%;
+            max-width: 450px;
+            margin: 100px auto;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .icon {
+            font-size: 60px;
+            color: #16865b;
+        }
+
+        h1 {
+            color: #16865b;
+        }
+
+        .details {
+            background: #f0f7f3;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+            line-height: 2;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background: #16865b;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .home-btn:hover {
+            background: #106b48;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="success-card">
+
+        <div class="icon">✓</div>
+
+        <h1>Donation Successful!</h1>
+
+        <p>Thank you, {{ name }}!</p>
+
+        <p>Your kindness can make someone's day better.</p>
+
+        <div class="details">
+            <b>Food:</b> {{ food }}<br>
+            <b>Quantity:</b> {{ quantity }} plates<br>
+            <b>Location:</b> {{ location }}<br>
+            <b>Phone:</b> {{ phone }}
+        </div>
+
+        <a href="/" class="home-btn">Go Home</a>
+
+    </div>
+
+</body>
+</html>

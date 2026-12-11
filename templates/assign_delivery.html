@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge - Assign Delivery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🌿 FoodBridge Admin</h2>
+    <div>
+        <a href="/admin">Admin Dashboard</a>
+        <a href="/delivery-people">Delivery People</a>
+    </div>
+</nav>
+
+<section class="about">
+    <h2>Assign Delivery Person</h2>
+    <p>Assign a delivery person to each restaurant food donation.</p>
+
+    {% if donations %}
+        {% for donation in donations %}
+        <div class="feature-card">
+            <h3>Donation #{{ donation[0] }}</h3>
+            <p><strong>Restaurant:</strong> {{ donation[1] }}</p>
+            <p><strong>Food:</strong> {{ donation[2] }}</p>
+            <p><strong>Quantity:</strong> {{ donation[3] }}</p>
+            <p><strong>Pickup Location:</strong> {{ donation[4] }}</p>
+
+            <form action="/assign-delivery" method="POST">
+                <input type="hidden" name="donation_id" value="{{ donation[0] }}">
+
+                <select name="delivery_person_id" required>
+                    <option value="">Select Delivery Person</option>
+                    {% for person in people %}
+                    <option value="{{ person[0] }}">
+                        {{ person[1] }} - {{ person[3] }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit" class="primary-btn">Assign Delivery</button>
+            </form>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No food donations available.</p>
+    {% endif %}
+</section>
+
+<footer>
+    <p>© 2026 FoodBridge 🌿</p>
+</footer>
+
+</body>
+</html>

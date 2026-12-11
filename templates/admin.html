@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🌿 FoodBridge Admin</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/logout">Logout</a>
+        <a href="/dashboard">Donation Dashboard</a>
+    </div>
+</nav>
+
+<section class="about">
+    <h2>Admin Dashboard</h2>
+    <p>Manage restaurant food donations and delivery assignments.</p>
+
+    <div class="feature-container">
+        <div class="feature-card">
+            <h3>Total Donations</h3>
+            <h1>{{ total_donations }}</h1>
+        </div>
+
+        <div class="feature-card">
+            <h3>Pending Deliveries</h3>
+            <h1>{{ pending_deliveries }}</h1>
+        </div>
+
+        <div class="feature-card">
+            <h3>Completed Deliveries</h3>
+            <h1>{{ completed_deliveries }}</h1>
+        </div>
+    </div>
+</section>
+
+
+<section class="about">
+    <h2>FoodBridge Management</h2>
+    <p>Select a section to manage FoodBridge.</p>
+
+    <div class="feature-container">
+
+        <a href="/dashboard" class="feature-card">
+            <h3>📊 Dashboard</h3>
+            <p>View statistics</p>
+        </a>
+
+        <a href="/donations" class="feature-card">
+            <h3>🍱 Food Donations</h3>
+            <p>View donation history</p>
+        </a>
+
+        <a href="/delivery-people" class="feature-card">
+            <h3>🚚 Delivery People</h3>
+            <p>Manage delivery persons</p>
+        </a>
+
+        <a href="/assignments" class="feature-card">
+            <h3>📦 Assign Delivery</h3>
+            <p>Assign delivery persons</p>
+        </a>
+
+        <a href="/assigned-deliveries" class="feature-card">
+            <h3>✅ Assigned Deliveries</h3>
+            <p>Monitor delivery status</p>
+        </a>
+
+    </div>
+</section>
+
+
+<footer>
+    <p>© 2026 FoodBridge Admin 🌿</p>
+</footer>
+
+</body>
+</html>

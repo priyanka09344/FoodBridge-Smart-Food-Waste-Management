@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FoodBridge - Admin Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🌿 FoodBridge Admin</h2>
+    <a href="/">Home</a>
+</nav>
+
+<section class="about">
+    <h2>Admin Login</h2>
+    <p>Login to manage FoodBridge donations and deliveries.</p>
+
+    <form action="/login" method="POST">
+        <input type="text" name="username"
+               placeholder="Enter Username" required>
+
+        <input type="password" name="password"
+               placeholder="Enter Password" required>
+
+        <button type="submit" class="primary-btn">
+            Login
+        </button>
+    </form>
+</section>
+
+<footer>
+    <p>© 2026 FoodBridge 🌿</p>
+</footer>
+
+</body>
+</html>

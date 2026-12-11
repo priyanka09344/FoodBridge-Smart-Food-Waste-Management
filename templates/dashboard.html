@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodBridge Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <h2>🌿 FoodBridge</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/donations">Donation History</a>
+    </div>
+</nav>
+
+<section class="about">
+    <h2>Donation Dashboard</h2>
+    <p>Track food donations and make a difference!</p>
+
+    <div class="feature-container">
+        <div class="feature-card">
+            <h3>Total Donations</h3>
+            <h1>{{ total_donations }}</h1>
+        </div>
+
+        <div class="feature-card">
+            <h3>Total Food Quantity</h3>
+            <h1>{{ total_food }}</h1>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <h2>Recent Donations</h2>
+
+    {% if recent_donations %}
+    <div style="overflow-x:auto;">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Food</th>
+                <th>Quantity</th>
+                <th>Location</th>
+            </tr>
+
+            {% for item in recent_donations %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td>{{ item[2] }}</td>
+                <td>{{ item[3] }}</td>
+                <td>{{ item[4] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p>No donations available yet.</p>
+    {% endif %}
+</section>
+
+<footer>
+    <p>© 2026 FoodBridge 🌿</p>
+</footer>
+
+</body>
+</html>
